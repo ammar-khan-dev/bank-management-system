@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRENDIFY // BANK — The Premium Experience</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#060606',
+          panel: '#0c0c0c',
+          bone: '#F5F3EC',
+          gold: {
+            DEFAULT: '#C9A24A',
+            bright: '#E8C874',
+            dim: '#8A6F30'
+          }
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.17/dist/lenis.min.js"></script>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="bg-ink text-bone font-body antialiased">
+
+<!-- ============ GLOBAL NAV ============ -->
+<header id="site-nav" class="fixed inset-x-0 top-0 z-[100] transition-all duration-500">
+  <div class="max-w-[1600px] mx-auto flex items-center justify-between px-6 md:px-12 py-5">
+    <a href="#" class="font-display text-sm md:text-base tracking-[0.35em] text-bone">
+      TRENDIFY <span class="text-gold">//</span> BANK
+    </a>
+    <nav class="hidden md:flex items-center gap-10 font-mono text-[11px] tracking-[0.25em] text-bone/70">
+      <a href="#about" class="hover:text-gold transition-colors duration-300">ABOUT</a>
+      <a href="#services" class="hover:text-gold transition-colors duration-300">SERVICES</a>
+      <a href="#security" class="hover:text-gold transition-colors duration-300">SECURITY</a>
+    </nav>
+    <button id="nav-login-btn" class="hidden md:inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] border border-gold/40 text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink transition-all duration-300">
+      SECURE LOGIN
+    </button>
+  </div>
+</header>
+
+<!-- ============ SECTION 1 — CINEMATIC VIDEO SCROLL ============ -->
+<section class="video-scroll relative h-screen w-full overflow-hidden bg-ink">
+
+  <!-- Vignette + grain -->
+  <div class="absolute inset-0 z-10 pointer-events-none vignette"></div>
+  <div class="absolute inset-0 z-10 pointer-events-none grain"></div>
+  <!-- Cinematic letterbox bars -->
+  <div class="absolute top-0 inset-x-0 h-[6vh] md:h-[9vh] bg-ink z-20 pointer-events-none"></div>
+  <div class="absolute bottom-0 inset-x-0 h-[6vh] md:h-[9vh] bg-ink z-20 pointer-events-none"></div>
+
+  <video
+    id="bank-video"
+    class="absolute inset-0 w-full h-full object-cover"
+    muted
+    playsinline
+    preload="auto"
+  >
+    <source src="{{ url_for('static', filename='bank-walkthrough.mp4') }}" type="video/mp4">
+  </video>
+
+  <!-- Scene text layers -->
+  <div class="absolute inset-0 z-30 px-6">
+
+    <div class="scene reticle text-center" id="scene-1">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="font-mono text-[11px] md:text-xs tracking-[0.4em] text-gold mb-4">SCENE 01 — WELCOME TO TRENDIFY</p>
+      <h2 class="font-display font-medium text-4xl md:text-7xl tracking-tight text-bone leading-[1.05]">THE PREMIUM<br/>EXPERIENCE</h2>
+    </div>
+
+    <div class="scene reticle text-center" id="scene-2">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="font-mono text-[11px] md:text-xs tracking-[0.4em] text-gold mb-4">SCENE 02 — EXECUTIVE OPERATIONS</p>
+      <h2 class="font-display font-medium text-4xl md:text-7xl tracking-tight text-bone leading-[1.05]">DEDICATED STAFF<br/>CUBICLES</h2>
+    </div>
+
+    <div class="scene reticle text-center" id="scene-3">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="font-mono text-[11px] md:text-xs tracking-[0.4em] text-gold mb-4">SCENE 03 — FORTIFIED STORAGE</p>
+      <h2 class="font-display font-medium text-4xl md:text-7xl tracking-tight text-bone leading-[1.05]">THE SOVEREIGN<br/>VAULTS</h2>
+    </div>
+
+    <div class="scene reticle text-center" id="scene-4">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <p class="font-mono text-[11px] md:text-xs tracking-[0.4em] text-gold mb-4">SCENE 04 — CORPORATE PORTFOLIO</p>
+      <h2 class="font-display font-medium text-4xl md:text-7xl tracking-tight text-bone leading-[1.05]">OUR GALLERY &amp;<br/>ECOSYSTEM</h2>
+    </div>
+
+  </div>
+
+  <!-- Scroll progress indicator -->
+  <div class="absolute right-6 md:right-10 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center gap-3">
+    <span class="font-mono text-[10px] tracking-[0.3em] text-gold/70 rotate-90 mb-6 origin-center whitespace-nowrap">SCROLL</span>
+    <div class="w-px h-24 bg-bone/15 relative overflow-hidden">
+      <div id="scroll-progress-bar" class="absolute top-0 left-0 w-full bg-gold" style="height:0%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 — REGULATORY & COMPLIANCE ============ -->
+<section id="security" class="relative bg-panel border-t border-gold/10 py-24 md:py-36 px-6 md:px-12">
+  <div class="max-w-[1400px] mx-auto grid md:grid-cols-12 gap-12 md:gap-16">
+
+    <div class="md:col-span-4">
+      <p class="font-mono text-[11px] tracking-[0.35em] text-gold mb-4">REGULATORY COMPLIANCE</p>
+      <h3 class="font-display text-3xl md:text-4xl font-medium tracking-tight leading-tight text-bone">
+        TERMS, CONDITIONS &amp;<br/>LEGAL PROTOCOLS
+      </h3>
+    </div>
+
+    <div class="md:col-span-8 space-y-6 text-bone/60 font-light leading-relaxed text-[15px] md:text-base">
+      <p>
+        Trendify Bank operates under a multi-jurisdictional compliance framework, subjecting every client transaction
+        to continuous verification against international anti-money-laundering directives and know-your-customer
+        protocols. Account access is governed by tiered authorization, ensuring that no single credential holds
+        unilateral authority over sovereign holdings.
+      </p>
+      <p>
+        All custodial infrastructure is secured through multi-signature encryption architecture, requiring
+        independent cryptographic approval across distributed authentication nodes before any material transfer is
+        executed. Every ledger entry is timestamped, hashed, and mirrored across geographically isolated audit
+        environments to preserve an immutable chain of custody.
+      </p>
+      <p>
+        Technical audit parameters are reviewed on a rolling quarterly basis by independent third-party assessors,
+        with penetration testing, infrastructure hardening reviews, and disaster-recovery simulations conducted
+        under controlled, non-disclosed schedules. Clients are notified of material policy revisions no less than
+        thirty days in advance of enforcement.
+      </p>
+
+      <div class="flex flex-wrap gap-4 pt-6">
+        <span class="badge">[ ISO 27001 SECURED ]</span>
+        <span class="badge">[ FDIC COMPLIANT ]</span>
+        <span class="badge">[ 256-BIT ENCRYPTION ]</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 3 — SYSTEM ENTRY / CTA ============ -->
+<section id="access" class="relative bg-ink border-t border-gold/10 py-28 md:py-40 px-6">
+  <div class="max-w-2xl mx-auto text-center">
+    <p class="font-mono text-[11px] tracking-[0.35em] text-gold mb-5">ACCESS PROTOCOL</p>
+    <h3 class="font-display text-3xl md:text-5xl font-medium tracking-tight text-bone leading-tight mb-5">
+      System Identity<br/>Verification Required
+    </h3>
+    <p class="text-bone/50 font-light mb-10 max-w-md mx-auto">
+      Proceed only if you hold authorized credentials. All access attempts are logged and cross-verified against
+      registered biometric and device signatures.
+    </p>
+    <button id="access-btn" class="cta-btn font-mono text-xs tracking-[0.25em] px-10 py-4 rounded-full">
+      APPLY FOR ACCOUNT ACCESS
+    </button>
+  </div>
+</section>
+
+<footer class="border-t border-gold/10 py-8 px-6 text-center">
+  <p class="font-mono text-[10px] tracking-[0.3em] text-bone/30">TRENDIFY // BANK — SOVEREIGN DIGITAL BANKING © 2026</p>
+</footer>
+
+<!-- ============ AUTH MODAL (Login / Signup) ============ -->
+<div id="auth-overlay" class="auth-overlay hidden">
+  <div class="auth-modal">
+    <button id="auth-close" class="auth-close">&times;</button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">LOGIN</button>
+      <button class="auth-tab" data-tab="signup">CREATE ACCOUNT</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-panel" class="auth-panel">
+      <p class="font-mono text-[10px] tracking-[0.3em] text-gold mb-6">SECURE ACCESS TERMINAL</p>
+      <div class="auth-field">
+        <label>Account Number</label>
+        <input type="text" id="login-account" placeholder="e.g. 483920" inputmode="numeric" />
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <p id="login-error" class="auth-error hidden"></p>
+      <button id="login-submit" class="cta-btn w-full font-mono text-xs tracking-[0.25em] px-8 py-4 rounded-full mt-2">
+        VERIFY &amp; ENTER
+      </button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signup-panel" class="auth-panel hidden">
+      <p class="font-mono text-[10px] tracking-[0.3em] text-gold mb-6">NEW CLIENT ONBOARDING</p>
+      <div class="auth-field">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="Your name" />
+      </div>
+      <div class="auth-field">
+        <label>Choose Password</label>
+        <input type="password" id="signup-password" placeholder="••••••••" />
+      </div>
+      <div class="auth-field">
+        <label>Initial Deposit (optional)</label>
+        <input type="number" id="signup-initial" placeholder="0" min="0" />
+      </div>
+      <p id="signup-error" class="auth-error hidden"></p>
+      <button id="signup-submit" class="cta-btn w-full font-mono text-xs tracking-[0.25em] px-8 py-4 rounded-full mt-2">
+        GENERATE ACCOUNT
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD (shown after login) ============ -->
+<div id="dashboard-overlay" class="auth-overlay hidden">
+  <div class="dash-modal">
+    <div class="dash-header">
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.3em] text-gold">WELCOME BACK</p>
+        <h3 id="dash-name" class="font-display text-2xl md:text-3xl text-bone">—</h3>
+        <p id="dash-account" class="font-mono text-[11px] text-bone/40 mt-1">ACC# —</p>
+      </div>
+      <button id="dash-logout" class="font-mono text-[10px] tracking-[0.25em] border border-gold/40 text-gold px-4 py-2 rounded-full hover:bg-gold hover:text-ink transition-all duration-300">
+        LOGOUT
+      </button>
+    </div>
+
+    <div class="dash-balance">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-gold/70">CURRENT BALANCE</p>
+      <h2 id="dash-balance-amt" class="font-display text-5xl md:text-6xl text-bone">Rs 0</h2>
+    </div>
+
+    <div class="dash-actions">
+      <div class="dash-action-card">
+        <label>Deposit Amount</label>
+        <input type="number" id="deposit-amount" placeholder="0" min="0" />
+        <button id="deposit-btn" class="cta-btn font-mono text-xs tracking-[0.2em] px-6 py-3 rounded-full">DEPOSIT</button>
+      </div>
+      <div class="dash-action-card">
+        <label>Withdraw Amount</label>
+        <input type="number" id="withdraw-amount" placeholder="0" min="0" />
+        <button id="withdraw-btn" class="cta-btn font-mono text-xs tracking-[0.2em] px-6 py-3 rounded-full">WITHDRAW</button>
+      </div>
+    </div>
+
+    <p id="dash-error" class="auth-error hidden"></p>
+
+    <div class="dash-history">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-gold mb-4">TRANSACTION HISTORY</p>
+      <div id="tx-list" class="tx-list">
+        <p class="text-bone/30 font-mono text-xs">No transactions yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ LENIS SMOOTH SCROLL ============ */
+/* Wrapped defensively: if the CDN is unreachable (e.g. offline / blocked),
+   the page still works with native scrolling instead of dying entirely. */
+try {
+  if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    console.warn('Lenis failed to load — falling back to native scroll.');
+  }
+} catch (err) {
+  console.warn('Lenis init failed, continuing with native scroll:', err);
+}
+
+/* ============ GSAP SETUP ============ */
+gsap.registerPlugin(ScrollTrigger);
+
+const video = document.getElementById('bank-video');
+const scenes = ['#scene-1', '#scene-2', '#scene-3', '#scene-4'].map(s => document.querySelector(s));
+
+gsap.set(scenes, { opacity: 0, y: 24 });
+
+video.addEventListener('loadeddata', () => {
+  video.currentTime = 0.001;
+});
+
+video.addEventListener('error', () => {
+  const err = video.error;
+  const codes = { 1: 'ABORTED', 2: 'NETWORK ERROR', 3: 'DECODE ERROR (unsupported codec)', 4: 'SOURCE NOT SUPPORTED (bad path or format)' };
+  console.error('Video failed to load', { code: err ? err.code : 'unknown', meaning: err ? codes[err.code] : 'unknown' });
+});
+
+const sceneTl = gsap.timeline({ paused: true });
+
+const windows = [
+  { in: 0.00, hold: 0.06, out: 0.16 },
+  { in: 0.28, hold: 0.34, out: 0.44 },
+  { in: 0.56, hold: 0.62, out: 0.72 },
+  { in: 0.84, hold: 0.90, out: 1.00 },
+];
+
+scenes.forEach((el, i) => {
+  const w = windows[i];
+  sceneTl.to(el, { opacity: 1, y: 0, duration: (w.hold - w.in) || 0.06, ease: 'power2.out' }, w.in);
+  sceneTl.to(el, { opacity: 0, y: -24, duration: (w.out - w.hold) || 0.06, ease: 'power2.in' }, w.hold);
+});
+
+let videoReady = false;
+let targetProgress = 0;
+let seekQueued = false;
+
+video.addEventListener('loadedmetadata', () => { videoReady = true; requestVideoSeek(); });
+
+video.addEventListener('seeked', () => {
+  if (seekQueued) {
+    seekQueued = false;
+    requestVideoSeek();
+  }
+});
+
+function requestVideoSeek() {
+  if (!videoReady || !video.duration) return;
+  if (video.seeking) {
+    seekQueued = true;
+    return;
+  }
+  video.currentTime = targetProgress * video.duration;
+}
+
+const progressBar = document.getElementById('scroll-progress-bar');
+const nav = document.getElementById('site-nav');
+
+ScrollTrigger.create({
+  trigger: '.video-scroll',
+  start: 'top top',
+  end: '+=400%',
+  pin: true,
+  scrub: 1,
+  onUpdate: (self) => {
+    const progress = self.progress;
+    sceneTl.progress(progress);
+    targetProgress = progress;
+    requestVideoSeek();
+    if (progressBar) progressBar.style.height = (progress * 100) + '%';
+  },
+});
+
+ScrollTrigger.create({
+  start: 100,
+  end: 99999,
+  onUpdate: (self) => {
+    if (self.scroll() > 80) {
+      nav.classList.add('nav-scrolled');
+    } else {
+      nav.classList.remove('nav-scrolled');
+    }
+  },
+});
+
+/* ============================================================
+   BACKEND INTEGRATION — Auth Modal + Dashboard
+   ============================================================ */
+const authOverlay = document.getElementById('auth-overlay');
+const dashOverlay = document.getElementById('dashboard-overlay');
+const accessBtn = document.getElementById('access-btn');
+const navLoginBtn = document.getElementById('nav-login-btn');
+const authClose = document.getElementById('auth-close');
+
+function openAuthModal() {
+  authOverlay.classList.remove('hidden');
+}
+function closeAuthModal() {
+  authOverlay.classList.add('hidden');
+  document.getElementById('login-error').classList.add('hidden');
+  document.getElementById('signup-error').classList.add('hidden');
+}
+
+accessBtn.addEventListener('click', openAuthModal);
+navLoginBtn.addEventListener('click', openAuthModal);
+authClose.addEventListener('click', closeAuthModal);
+
+// Tab switching
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.tab;
+    document.getElementById('login-panel').classList.toggle('hidden', target !== 'login');
+    document.getElementById('signup-panel').classList.toggle('hidden', target !== 'signup');
+  });
+});
+
+let currentAccount = null;
+
+// ---- SIGNUP ----
+document.getElementById('signup-submit').addEventListener('click', async () => {
+  const name = document.getElementById('signup-name').value.trim();
+  const password = document.getElementById('signup-password').value;
+  const initial = parseFloat(document.getElementById('signup-initial').value) || 0;
+  const errEl = document.getElementById('signup-error');
+  errEl.classList.add('hidden');
+
+  if (!name || !password) {
+    errEl.textContent = 'Name aur password dono zaroori hain.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, password, initial_deposit: initial })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Signup failed.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    alert(`Account bann gaya! Aapka account number hai: ${data.account_number}\nIse yaad rakhein — login ke liye zaroori hai.`);
+    currentAccount = data.account_number;
+    closeAuthModal();
+    loadDashboard(data.account_number, data.name, data.balance);
+  } catch (err) {
+    errEl.textContent = 'Server se connect nahi ho saka.';
+    errEl.classList.remove('hidden');
+  }
+});
+
+// ---- LOGIN ----
+document.getElementById('login-submit').addEventListener('click', async () => {
+  const account_number = document.getElementById('login-account').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+
+  if (!account_number || !password) {
+    errEl.textContent = 'Account number aur password dono daalein.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account_number, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Login failed.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    currentAccount = data.account_number;
+    closeAuthModal();
+    loadDashboard(data.account_number, data.name, data.balance);
+  } catch (err) {
+    errEl.textContent = 'Server se connect nahi ho saka.';
+    errEl.classList.remove('hidden');
+  }
+});
+
+// ---- DASHBOARD ----
+async function loadDashboard(account_number, name, balance) {
+  document.getElementById('dash-name').textContent = name;
+  document.getElementById('dash-account').textContent = 'ACC# ' + account_number;
+  document.getElementById('dash-balance-amt').textContent = 'Rs ' + Number(balance).toLocaleString();
+  dashOverlay.classList.remove('hidden');
+  await refreshTransactions(account_number);
+}
+
+async function refreshTransactions(account_number) {
+  try {
+    const res = await fetch(`/api/transactions?account_number=${account_number}`);
+    const data = await res.json();
+    const list = document.getElementById('tx-list');
+    if (!data.transactions || data.transactions.length === 0) {
+      list.innerHTML = '<p class="text-bone/30 font-mono text-xs">No transactions yet.</p>';
+      return;
+    }
+    list.innerHTML = data.transactions.slice().reverse().map(tx => `
+      <div class="tx-row">
+        <span class="tx-type ${tx.type}">${tx.type.toUpperCase()}</span>
+        <span class="tx-amount">Rs ${Number(tx.amount).toLocaleString()}</span>
+        <span class="tx-time">${tx.timestamp}</span>
+      </div>
+    `).join('');
+  } catch (err) {
+    console.warn('Could not load transactions', err);
+  }
+}
+
+document.getElementById('deposit-btn').addEventListener('click', async () => {
+  const amount = parseFloat(document.getElementById('deposit-amount').value);
+  await handleTransaction('/api/deposit', amount);
+});
+
+document.getElementById('withdraw-btn').addEventListener('click', async () => {
+  const amount = parseFloat(document.getElementById('withdraw-amount').value);
+  await handleTransaction('/api/withdraw', amount);
+});
+
+async function handleTransaction(endpoint, amount) {
+  const errEl = document.getElementById('dash-error');
+  errEl.classList.add('hidden');
+
+  if (!amount || amount <= 0) {
+    errEl.textContent = 'Sahi amount daalein.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ account_number: currentAccount, amount })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Transaction failed.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    document.getElementById('dash-balance-amt').textContent = 'Rs ' + Number(data.balance).toLocaleString();
+    document.getElementById('deposit-amount').value = '';
+    document.getElementById('withdraw-amount').value = '';
+    await refreshTransactions(currentAccount);
+  } catch (err) {
+    errEl.textContent = 'Server se connect nahi ho saka.';
+    errEl.classList.remove('hidden');
+  }
+}
+
+document.getElementById('dash-logout').addEventListener('click', () => {
+  currentAccount = null;
+  dashOverlay.classList.add('hidden');
+});
+</script>
+</body>
+</html>

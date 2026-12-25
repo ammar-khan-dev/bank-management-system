@@ -1,6 +1,10 @@
 # Bank Management System — Trendify Bank
 
-<!-- DEMO VIDEO: upload ke waqt yahan inline embed hoga (assets/demo.mp4) -->
+
+
+https://github.com/user-attachments/assets/49e91576-15b5-4f3b-8144-8ea6751ddf29
+
+
 
 > **About this project:** This is a beginner project. I built it at the start of my
 > second semester in **July 2026**, for my **Programming Fundamentals Lab**, purely

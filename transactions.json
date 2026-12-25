@@ -1,0 +1,22 @@
+{
+  "transactions": [
+    {
+      "account_number": "100001",
+      "type": "deposit",
+      "amount": 20000.0,
+      "timestamp": "2026-07-19 10:00:00"
+    },
+    {
+      "account_number": "100001",
+      "type": "deposit",
+      "amount": 8000.0,
+      "timestamp": "2026-07-19 10:05:00"
+    },
+    {
+      "account_number": "100001",
+      "type": "withdraw",
+      "amount": 3000.0,
+      "timestamp": "2026-07-19 10:10:00"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "accounts": [
+    {
+      "account_number": "100001",
+      "name": "Demo User",
+      "password_hash": "scrypt:32768:8:1$bS2BlgEBQdaxVWop$122253d866642d1d7ab0972dc5efae144693a8bea776696e6a247ad32472806b223df8c6635659437c62cfc3cc71984bffc792d9a4b2368071e28724534d439a",
+      "balance": 25000.0
+    }
+  ]
+}
